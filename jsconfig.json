@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+      "checkJs": true,
+      "module": "ES2022",
+      "target": "ES2022",
+      "moduleResolution": "node",
+      "resolveJsonModule": true,
+      "baseUrl": ".",
+      "allowSyntheticDefaultImports": true
+    },
+    "include": ["**/*.js"],
+    "exclude": ["node_modules", "dist"]
+  }
