@@ -2,9 +2,12 @@
 import http from 'k6/http';
 import { check, sleep } from 'k6';
 import { buildOptions } from '../config/options.js';
+import { defaultThresholds } from '../config/thresholds.js';
 
 // استفاده از سناریو singleFlow بدون env variables
-export const options = buildOptions('single_flow', { iterations: 1, maxDuration: '1m' });
+
+export const options = buildOptions()
+
 
 export default function () {
     // ارسال درخواست به API عمومی و مطمئن

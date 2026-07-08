@@ -4,23 +4,11 @@ import { calculateVUs } from './scenarios.js';
 import { buildThresholds } from './thresholds.js';
 
 /**
- * @typedef {import('./types.js').ScenarioName} ScenarioName
- * @typedef {import('./types.js').ScenarioParamsMap} ScenarioParamsMap
- * @typedef {import('./types.js').K6Options} K6Options
- * @typedef {import('./types.js').ThresholdSet} ThresholdSet
- */
-
-/**
- * 🏗️ تابع سازنده نهایی options
+ * WHAT DOES IT DO: the buildOptions function constructs the k6 options object based on the provided scenario name and parameters
  * 
- * @template {ScenarioName} T
- * @param {T} scenarioName - نام سناریو (یکی از: 'single_flow', 'constant_vus', 'smoke', 'stress', 'step_load')
- * @param {ScenarioParamsMap<T>} params - پارامترهای مخصوص سناریوی انتخاب‌شده
- * @param {...ThresholdSet} customThresholds - افزودن آبجکت‌های ترشولد یا تعریف ترشولد شخصی
- * @returns {K6Options} آبجکت options نهایی قابل استفاده در k6
+ * @type {import('./types').BuildOptionsFunction}
  */
-export function buildOptions(scenarioName, params = {}, ...customThresholds) {
-    /** @type {import('./types.js').ScenarioResult} */
+export const buildOptions = (scenarioName, params = {}, ...customThresholds) => {
     let selectedScenario = {};
     
     const targetRate = params.targetRate || params.finalTargetRate || 400;
@@ -30,8 +18,8 @@ export function buildOptions(scenarioName, params = {}, ...customThresholds) {
             selectedScenario = scenarios.singleFlow(params.iterations, params.maxDuration);
             break;
             
-        case 'constant_vus':
-            selectedScenario = scenarios.constant_VUs_perVUIterations(
+        case 'multiple_flow':
+            selectedScenario = scenarios.multiple_flow(
                 params.vus, 
                 params.iterations, 
                 params.maxDuration
@@ -66,4 +54,4 @@ export function buildOptions(scenarioName, params = {}, ...customThresholds) {
         scenarios: selectedScenario,
         thresholds: buildThresholds(...customThresholds), 
     };
-}
+};
